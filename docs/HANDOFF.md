@@ -153,8 +153,9 @@ running」直接退出；`stop` 还会去 kill 那个无关进程。现在 `is_r
 
 ## 下一步
 
-2026-12-11 路由器上的 ASIM 部署已整体删除（用户要求），当前没有可用的数据面：CTExcel 的
-WiFi Calling 要恢复，得按 `router/mihomo/README.md` 重装 mihomo + `asim-relay`。
+2026-12-11 路由器上的 ASIM 部署已整体删除（用户要求），手机上检查时模块也已被卸载，
+当前没有可用的数据面：CTExcel 的 WiFi Calling 要恢复，得先装模块（`asim-vX.Y.Z.zip`），
+再按 `router/mihomo/README.md` 重装 mihomo + `asim-relay`。
 30 分钟重注册的判卷仍未做完（11-22 23:45 被用户叫停），结论仍缺。
 （`docs/superpowers/plans/2026-11-22-asim.md` 的实施计划已全部落地，只剩验收。）
 

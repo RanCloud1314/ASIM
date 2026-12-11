@@ -364,9 +364,11 @@ Invoke-RestMethod -Uri 'http://192.168.100.1:8080/status' -Headers $h
   `sh <脚本>` 调用，所以不影响；直接执行脚本会 `Permission denied`。
 - **2026-12-11：路由器上的 ASIM 部署已整体删除**（用户要求）。`asim-relay`、`mihomo`
   （连同 `.bak`/旧版二进制）、两个 init 脚本、`/etc/asim/` 全部移除，lan zone 的 `asim0`
-  device 已删，dnsmasq 无 ePDG 覆盖行 → ePDG 恢复走公网直连，VoWiFi 不可用。手机上的
-  模块（v0.4.1）没动，所以「中继」面板会显示连不上路由器。删前配置留档在
+  device 已删，dnsmasq 无 ePDG 覆盖行 → ePDG 恢复走公网直连，VoWiFi 不可用。删前配置留档在
   `%TEMP%\opencode\router-asim-reference.txt`；重装见 `router/mihomo/README.md`。
+- 同一天检查手机：`/data/adb/modules/asim` 与 `/data/adb/asim` 都已不存在（模块已被卸载，
+  不是本轮操作删的），`state.json` 自然也没了。`dumpsys` 里仍有 `transportType=WLAN
+  registrationState=HOME` 的旧条目，属于缓存，重启手机后才是真实状态。
 - **历史配置（已随删除消失）**：`relay.json` 的 `node.port` 曾是 **56007**（22:12 经
   `PUT /config` 热切），`56006` 只在文档历史里出现。
 
