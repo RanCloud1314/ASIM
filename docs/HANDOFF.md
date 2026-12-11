@@ -40,10 +40,13 @@ Go 中继只保留控制面）。
 - 手机：小米 12S Pro（unicorn），Android 17，KernelSU 3.4.2，adb 序列号 `994e779c`。
 - 路由器：OpenWrt 25.12.6 x86_64（apk 包管理），LAN `192.168.100.1`，`root` / `password`。
   - SSH helper：`python C:\Users\22938\AppData\Local\Temp\opencode\rt\rssh.py "<命令>"`（paramiko；**没有 `timeout` 命令，没有 `curl`**，用 `wget -q -O -`）。
-  - 部署 helper：`python C:\Users\22938\AppData\Local\Temp\opencode\rt\deploy.py "<命令>"`（走 exec stdin 传文件，路由器无 sftp-server）。
-- 路由器上已有：`/usr/bin/asim-relay`（0.4.1，旧版备份 `/usr/bin/asim-relay-0.4.0.bak`）、`/etc/asim/relay.json`、`/etc/init.d/asim-relay`、`/usr/bin/mihomo`、`/etc/init.d/mihomo`、`/etc/asim/mihomo/config.yaml`、`tcpdump`。
-- mihomo 控制器：`http://127.0.0.1:9090`（只绑本机，无 secret）。
-- API token：`3f9c1c7a5b2e4d6f8a0b1c2d3e4f5a6b`，`http://192.168.100.1:8080/status`。
+  - 部署 helper：`python C:\Users\22938\AppData\Local\Temp\opencode\rt\rtsend.py <远端路径> <本地文件>`（走 exec stdin 传文件，路由器无 sftp-server）。
+- **路由器上已没有 ASIM 部署**（2026-12-11 按用户要求整体删除）：`asim-relay`、`mihomo`、两者的
+  init 脚本与 rc.d 链接、`/etc/asim/` 全部移除，lan zone 里的 `asim0` device 也删了；
+  dnsmasq 没有任何 ePDG 覆盖行，所以 ePDG 恢复走公网直连。删前的 `relay.json`、mihomo
+  `config.yaml`、两个 init 脚本留档在 `%TEMP%\opencode\router-asim-reference.txt`。
+  要恢复按 `router/mihomo/README.md` + `router/asim-relay/README.md` 重装，或在 Release 里取 v0.4.1 的二进制。
+- 路由器上仍有的通用工具：`tcpdump`。
 
 ## 卡槽映射（必须记住，踩过坑）
 
@@ -150,8 +153,9 @@ running」直接退出；`stop` 还会去 kill 那个无关进程。现在 `is_r
 
 ## 下一步
 
-数据面已切到 mihomo，relay 的旧转发面已删除（v0.4.1）。下一步是补完 30 分钟重注册的
-判卷并把结论写进 `docs/VOWIFI-DEBUG.md`（23:45 那次被用户叫停，没有结论）。
+2026-12-11 路由器上的 ASIM 部署已整体删除（用户要求），当前没有可用的数据面：CTExcel 的
+WiFi Calling 要恢复，得按 `router/mihomo/README.md` 重装 mihomo + `asim-relay`。
+30 分钟重注册的判卷仍未做完（11-22 23:45 被用户叫停），结论仍缺。
 （`docs/superpowers/plans/2026-11-22-asim.md` 的实施计划已全部落地，只剩验收。）
 
 ## 文件地图
